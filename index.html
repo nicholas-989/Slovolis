@@ -2,6 +2,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ed radial-gradient(#dfdecf 0.7px,transparent 1px) 0 0/15px 15px;color:#173e39;font:600 16px system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}header{background:linear-gradient(#103f3e,#20675b);color:white;position:relative;overflow:hidden;padding: max(12px,env(safe-area-inset-top)) 0 39px}nav,main,.row{display:flex;align-items:center;justify-content:space-between}nav,main{width:min(93vw,470px);margin:auto;position:relative}nav{height:38px}button{display:flex;align-items:center;justify-content:center;border:0;gap:6px;cursor:pointer;color:inherit;font:inherit;background:#ffffff1a;border-radius:22px;padding:9px 13px;touch-action:manipulation}button:active{transform:scale(.94)}nav strong{font-size:19px;letter-spacing:-.6px}svg{display:block}#art{position:absolute;bottom:0;width:100%;height:127px;left:0}h1{font: bold 34px Georgia,serif;position:relative;margin:5px 0 0}.level{display:inline-block;position:relative;letter-spacing:2px;font-size:12px;color:#ffda84;margin-top:17px}main{display:block;margin-top:-21px;padding-bottom:20px}#panel{background:#fffefa;border-radius:24px;box-shadow:0 4px 0 #dedbcc,0 10px 24px #143a3220;padding:2.6%;position:relative}.board{position:relative;touch-action:none;-webkit-touch-callout:none;aspect-ratio:1;cursor:crosshair;display:grid;font-weight:750;font-family:'Trebuchet MS',Arial,sans-serif}i{display:grid;place-items:center;font-style:normal;z-index:1;pointer-events:none}.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}line{stroke-linecap:round;stroke-width:.84;opacity:.82}.glow{background:#ffdf79;border-radius:50%;animation:pulse .75s infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 4px #ffce6766}}.row{margin:19px 4px 12px;font-size:17px;gap:13px}#bar{flex:1;height:8px;background:#dedfd4;border-radius:9px;overflow:hidden}#fill{background:#28a681;height:100%;transition:width .3s}#count{font-size:15px}#words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#words span{padding:10px 1px;background:#fffefa;box-shadow:0 2px 0 #dedbcc;border-radius:12px;font-size:clamp(12px,3.5vw,16px);font-weight:750}#words .done{text-decoration:line-through 2px}#tip{font-size:14px;color:#516c65;margin:18px 0 0}dialog{border:0;color:inherit;border-radius:24px;width:min(90%,355px);padding:20px}dialog::backdrop{background:#073d38a8}dialog button{background:#e7f3ed;width:100%;margin:8px 0}dialog p{font-weight:450}#win{position:absolute;inset:24% 8% auto;background:#134d46;color:white;padding:27px 4px;border-radius:22px;z-index:3;font-size:24px;box-shadow:0 8px 40px #17413655}#win small{display:block;margin-top:9px;font-size:15px;color:#ffda84}
 @media(max-height:740px){header{padding-top:6px;padding-bottom:29px}.level{margin-top:7px}h1{font-size:29px}#words span{padding:7px 0}.row{margin:13px 3px 9px}#tip{margin-top:12px}main{max-width:55svh}}
+#tools{display:flex;justify-content:center;gap:8px;margin:14px auto;flex-wrap:wrap}
+#tools button,#tools a{background:#e0eee6;color:#155649;padding:10px 14px;border-radius:22px;text-decoration:none;font-size:14px}
+#lex{max-height:86dvh}#entries{max-height:48dvh;overflow:auto;text-align:left}
+#entries div{border-bottom:1px solid #dfeae4;padding:10px 0;font-weight:500}
+#words .done{cursor:pointer}#tip{min-height:22px}
 </style>
 <header>
 <svg id="art" viewBox="0 0 400 127" preserveAspectRatio="xMidYMax meet">
@@ -13,8 +18,10 @@
 <nav><button id="menu" aria-label="Меню"><svg width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4H18M2 10H18M2 16H14"/></svg></button><strong>Словоліс</strong><button id="hint" aria-label="Підказка"><svg width="19" height="21" viewBox="0 0 20 22" stroke="#ffda84" stroke-width="2" fill="none"><path d="M7 16C7 12 3 13 3 8A7 7 0 1 1 17 8C17 13 13 12 13 16ZM7 19H13M9 21H11"/></svg></button></nav>
 <div class="level" id="level"></div><h1 id="topic"></h1></header>
 <main><div id="fallback" style="position:relative;z-index:5;background:white;border-radius:15px;padding:24px">Цей переглядач не запустив гру. Відкрий файл у браузері або застосунку для HTML з підтримкою JavaScript.</div><section id="panel"><div class="board" id="board"></div><div id="win" hidden aria-live="polite"></div></section>
-<div class="row">Знайдено<div id="bar"><div id="fill"></div></div><div id="count" aria-live="polite"></div></div><div id="words"></div><div id="tip"></div></main>
-<dialog id="options"><h2>Як грати</h2><p>Проведи пальцем від першої літери до останньої або торкнися їх по черзі. Можна й у зворотному напрямку. Лампочка покаже початок слова.</p><b>Мова слів</b><button id="en">English</button><button id="uk">Українська</button><button id="retry">Повторити рівень</button><button id="close" style="background:#155649;color:white">Продовжити</button></dialog>
+<div class="row">Знайдено<div id="bar"><div id="fill"></div></div><div id="count" aria-live="polite"></div></div><div id="words"></div><div id="tip" role="status"></div>
+<div id="tools"><button id="vocab">Словничок</button><button id="share">Поділитися</button><a href="https://github.com/nicholas-989/Slovolis/issues/new" target="_blank" rel="noopener">Відгук</a></div>
+<dialog id="lex"><h2>Мій словничок</h2><div id="entries"></div><button id="back">До гри</button></dialog></main>
+<dialog id="options"><h2>Як грати</h2><p>Проведи пальцем від першої літери до останньої або торкнися їх по черзі. Можна й у зворотному напрямку. Лампочка покаже початок слова. Торкнися знайденого слова, щоб повторити переклад.</p><b>Мова слів</b><button id="en">English</button><button id="uk">Українська</button><button id="retry">Повторити рівень</button><button id="close" style="background:#155649;color:white">Продовжити</button></dialog>
 <script>
 const $=id=>document.getElementById(id),b=$('board'),data=[
 ['Різдво','SANTA TREE JOY ELF GIFT STAR','САНТА ЯЛИНКА СВЯТО ДАРУНОК ЗІРКА СНІГ'],
@@ -28,9 +35,48 @@ const $=id=>document.getElementById(id),b=$('board'),data=[
 ['Транспорт','TRAIN BUS PLANE SHIP BIKE TRUCK TAXI CAR BOAT','ПОЇЗД АВТОБУС ЛІТАК КОРАБЕЛЬ РОВЕР ФУРА ТАКСІ АВТО ЧОВЕН'],
 ['Свята','CANDYCANE CHRISTMAS STOCKINGS JINGLE SANTA MERRY CAROLS REINDEER PRESENTS JOY ELF TREE','КОЛЯДА РІЗДВО ПАНЧОХИ ДЗВІН САНТА РАДІСТЬ ЩЕДРІВКА ОЛЕНІ ПОДАРУНКИ МИР ЗІРКА ЯЛИНКА']
 ]
+const translations=[
+['Санта ялинка радість ельф подарунок зірка','Santa Christmas_tree holiday gift star snow'],
+['сніг мороз ковзан лід сани шарф','snow frost skates ice sled scarf'],
+['лис ведмідь олень вовк сова сосна листок мох птах','fox bear deer wolf owl pine leaf moss bird'],
+['яблуко груша слива лимон диня ківі манго персик виноград','apple pear plum lemon melon kiwi mango peach grapes'],
+['кит акула краб хвиля корал риба мушля дельфін тюлень','whale shark crab wave coral fish shell dolphin seal'],
+['Місяць зірка Марс Земля Венера ракета комета орбіта Сонце','Moon star Mars Earth Venus rocket comet orbit Sun'],
+['червоний синій золотий зелений рожевий білий чорний помаранчевий фіолетовий','blue white golden green pink black gray yellow red'],
+['книга ручка парта лінійка клас папір сумка крейда урок','book pen desk ruler class paper backpack chalk lesson'],
+['поїзд автобус літак корабель велосипед вантажівка таксі автомобіль човен','train bus plane ship bicycle truck taxi car boat'],
+['льодяник-тростинка Різдво панчохи дзвеніти Санта веселий колядки північний_олень подарунки радість ельф ялинка','Christmas_carol Christmas stockings ringing Santa joy New_Year_carol deer gifts peace star Christmas_tree']
+]
+function meaning(w){
+ const k=lang==='en'?0:1,i=data[l%10][1+k].split(' ').indexOf(w)
+ return (w==='CANDYCANE'?'CANDY CANE':w)+' — '+translations[l%10][k].split(' ')[i].replaceAll('_',' ')
+}
 const colors=['#90e1c0','#ffcf70','#ffa9a0','#a5d5ff','#d5b7ff','#f7abcf']
 let lang='en',l,n,grid,list,paths,found,drag,anchor,locked,svg,live
 function read(k,d){try{return JSON.parse(localStorage.getItem('slovo3'+k))??d}catch{return d}}
+const learned=new Set(read('learned',[]))
+function remember(){
+ for(const [w] of found)if(list.includes(w))learned.add(meaning(w))
+ $('vocab').textContent='Словничок · '+learned.size
+ try{localStorage.setItem('slovo3learned',JSON.stringify([...learned]))}catch{}
+}
+$('vocab').onclick=()=>{
+ $('entries').replaceChildren(...(learned.size?[...learned].reverse():['Знайди перше слово, щоб побачити його переклад.']).map(t=>{
+ const el=document.createElement('div');el.textContent=t;return el}))
+ $('lex').showModal();$('entries').scrollTop=0
+}
+$('back').onclick=()=>$('lex').close()
+$('share').onclick=async()=>{
+ const url='https://nicholas-989.github.io/Slovolis/'
+ try{
+ if(navigator.share)await navigator.share({title:'Словоліс',text:'Спробуй знайти всі слова українською або англійською!',url})
+ else{await navigator.clipboard.writeText(url);$('tip').textContent='Посилання скопійовано'}
+ }catch(e){if(e.name!=='AbortError')prompt('Скопіюй посилання на гру',url)}
+}
+$('words').onclick=e=>{
+ const w=list[[...$('words').children].indexOf(e.target)]
+ if(found.some(f=>f[0]===w))$('tip').textContent=meaning(w)
+}
 function save(){try{localStorage.setItem('slovo3'+lang,JSON.stringify([l,found]));localStorage.setItem('slovo3lang',JSON.stringify(lang))}catch{}}
 function build(){
 let seed=73+l*911+(lang==='uk'?42:0),rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(rand()*a.length)]
@@ -58,7 +104,7 @@ e.setAttribute('stroke',c);svg.append(e);return e}
 function update(){
 $('count').textContent=found.length+' / '+list.length;$('fill').style.width=100*found.length/list.length+'%'
 $('words').innerHTML=list.map(w=>{let i=found.findIndex(f=>f[0]===w);return '<span '+(i<0?'':'class="done" style="background:'+colors[i%6]+'"')+'>'+(w==='CANDYCANE'?'CANDY CANE':w)+'</span>'}).join('')
-save()}
+remember();save()}
 function draw(){
 build();locked=false;anchor=drag=live=null;$('win').hidden=true
 $('level').textContent='✦  РІВЕНЬ '+(l+1)+'  ✦';$('topic').textContent=data[l%10][0]
@@ -84,7 +130,7 @@ anchor=null
 let s=Array.from({length:len+1},(_,i)=>grid[a+i*((z-a)/len)]).join('')
 let word=list.find(w=>w===s||w===[...s].reverse().join(''))
 if(!word||found.some(f=>f[0]===word)){$('tip').textContent=word?'Це слово вже знайдено':'Спробуй ще раз';return}
-line(a,z,colors[found.length%6]);found.push([word,a,z]);update();if(found.length===list.length)finish()}
+line(a,z,colors[found.length%6]);found.push([word,a,z]);update();$("tip").textContent=meaning(word);if(found.length===list.length)finish()}
 $('hint').onclick=()=>{if(locked||drag)return;clear();anchor=null;let p=paths.find(p=>!found.some(f=>f[0]===p.map(k=>grid[k]).join('')));b.children[p[0]].classList.add('glow');$('tip').textContent='Тут починається '+p.map(k=>grid[k]).join('')}
 function start(k){lang=k;[l,found]=read(k,[0,[]]);$('options').close();draw()}
 $('menu').onclick=()=>{if(!locked){$('en').textContent=(lang==='en'?'✓ ':'')+'English';$('uk').textContent=(lang==='uk'?'✓ ':'')+'Українська';$('options').showModal()}}
