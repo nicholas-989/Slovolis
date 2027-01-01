@@ -1,10 +1,11 @@
 const html = require('node:fs').readFileSync(__dirname+'/index.html','utf8');
 const source = html.split('<script>')[1].split('</script>')[0];
 new Function(source);
-const code = source.slice(source.indexOf('data=['),source.indexOf('function line('));
+const code = source.slice(source.indexOf('data=['),source.indexOf('const learned=') ) + source.slice(source.indexOf('function build('),source.indexOf('function line('));
 require('node:vm').runInNewContext('const '+code+`
 for (lang of ['en','uk']) for(l=0;l<100;l++){
   build();
+  for(const w of list) assert.ok(meaning(w).split(' — ')[1].length);
   const actual=paths.map(path=>path.map(i=>grid[i]).join('')).sort();
   assert.equal(actual.join('|'),list.slice().sort().join('|'),lang+' level '+(l+1));
   assert.equal(grid.length,n*n);
