@@ -1,0 +1,95 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#104944"><title>Словоліс • Пошук слів</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed radial-gradient(#dfdecf 0.7px,transparent 1px) 0 0/15px 15px;color:#173e39;font:600 16px system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}header{background:linear-gradient(#103f3e,#20675b);color:white;position:relative;overflow:hidden;padding: max(12px,env(safe-area-inset-top)) 0 39px}nav,main,.row{display:flex;align-items:center;justify-content:space-between}nav,main{width:min(93vw,470px);margin:auto;position:relative}nav{height:38px}button{display:flex;align-items:center;justify-content:center;border:0;gap:6px;cursor:pointer;color:inherit;font:inherit;background:#ffffff1a;border-radius:22px;padding:9px 13px;touch-action:manipulation}button:active{transform:scale(.94)}nav strong{font-size:19px;letter-spacing:-.6px}svg{display:block}#art{position:absolute;bottom:0;width:100%;height:127px;left:0}h1{font: bold 34px Georgia,serif;position:relative;margin:5px 0 0}.level{display:inline-block;position:relative;letter-spacing:2px;font-size:12px;color:#ffda84;margin-top:17px}main{display:block;margin-top:-21px;padding-bottom:20px}#panel{background:#fffefa;border-radius:24px;box-shadow:0 4px 0 #dedbcc,0 10px 24px #143a3220;padding:2.6%;position:relative}.board{position:relative;touch-action:none;-webkit-touch-callout:none;aspect-ratio:1;cursor:crosshair;display:grid;font-weight:750;font-family:'Trebuchet MS',Arial,sans-serif}i{display:grid;place-items:center;font-style:normal;z-index:1;pointer-events:none}.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}line{stroke-linecap:round;stroke-width:.84;opacity:.82}.glow{background:#ffdf79;border-radius:50%;animation:pulse .75s infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 4px #ffce6766}}.row{margin:19px 4px 12px;font-size:17px;gap:13px}#bar{flex:1;height:8px;background:#dedfd4;border-radius:9px;overflow:hidden}#fill{background:#28a681;height:100%;transition:width .3s}#count{font-size:15px}#words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#words span{padding:10px 1px;background:#fffefa;box-shadow:0 2px 0 #dedbcc;border-radius:12px;font-size:clamp(12px,3.5vw,16px);font-weight:750}#words .done{text-decoration:line-through 2px}#tip{font-size:14px;color:#516c65;margin:18px 0 0}dialog{border:0;color:inherit;border-radius:24px;width:min(90%,355px);padding:20px}dialog::backdrop{background:#073d38a8}dialog button{background:#e7f3ed;width:100%;margin:8px 0}dialog p{font-weight:450}#win{position:absolute;inset:24% 8% auto;background:#134d46;color:white;padding:27px 4px;border-radius:22px;z-index:3;font-size:24px;box-shadow:0 8px 40px #17413655}#win small{display:block;margin-top:9px;font-size:15px;color:#ffda84}
+@media(max-height:740px){header{padding-top:6px;padding-bottom:29px}.level{margin-top:7px}h1{font-size:29px}#words span{padding:7px 0}.row{margin:13px 3px 9px}#tip{margin-top:12px}main{max-width:55svh}}
+</style>
+<header>
+<svg id="art" viewBox="0 0 400 127" preserveAspectRatio="xMidYMax meet">
+<defs><g id="pine"><path fill="#0c3736" d="M0 0L-19 40H-12L-28 68H-17L-34 94H34L17 68H28L12 40H19Z"/><path fill="#c3e2d7" d="M0 0L-15 31L-4 26L1 31L7 25L14 30ZM-12 40L-24 61L-10 54L-2 60L12 52L23 59L12 40L1 46Z"/></g></defs>
+<g fill="#fff" opacity=".73" id="snow"></g>
+<use href="#pine" transform="translate(26 22) scale(.91)"/><use href="#pine" transform="translate(73 60) scale(.6)"/><use href="#pine" transform="translate(382 17)"/><use href="#pine" transform="translate(290 66) scale(.46)"/>
+<path fill="#d6ebe2" d="M0 94 Q80 81 200 114 Q330 80 400 95V127H0"/>
+<g transform="translate(335 67) rotate(9)"><path fill="#ed7236" d="M-24 47 Q-20 1 0 1T27 47"/><path fill="#ff984d" d="M-32 1L-29 -36L-10 -22Q0 -26 11 -22L29 -36L32 1Q0 43 -32 1"/><path fill="#743936" d="M-25 -26L-25 -12L-16 -19ZM25 -26V-12L16 -19Z"/><path fill="#fff3d9" d="M-32 1Q-13 -6 0 12Q13 -6 32 1Q0 43 -32 1"/><path stroke="#243634" stroke-width="3" stroke-linecap="round" fill="none" d="M-18 -3q4 -5 8 0M10 -3q4 -5 8 0"/><ellipse cy="10" rx="4" ry="3" fill="#243634"/><path d="M-18 21Q0 28 18 21M10 26L17 43" stroke="#c93535" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-10 23L-11 32M2 24V33M10 34L19 30" stroke="#ffce68" stroke-width="4"/></g></svg>
+<nav><button id="menu" aria-label="Меню"><svg width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4H18M2 10H18M2 16H14"/></svg></button><strong>Словоліс</strong><button id="hint" aria-label="Підказка"><svg width="19" height="21" viewBox="0 0 20 22" stroke="#ffda84" stroke-width="2" fill="none"><path d="M7 16C7 12 3 13 3 8A7 7 0 1 1 17 8C17 13 13 12 13 16ZM7 19H13M9 21H11"/></svg></button></nav>
+<div class="level" id="level"></div><h1 id="topic"></h1></header>
+<main><div id="fallback" style="position:relative;z-index:5;background:white;border-radius:15px;padding:24px">Цей переглядач не запустив гру. Відкрий файл у браузері або застосунку для HTML з підтримкою JavaScript.</div><section id="panel"><div class="board" id="board"></div><div id="win" hidden aria-live="polite"></div></section>
+<div class="row">Знайдено<div id="bar"><div id="fill"></div></div><div id="count" aria-live="polite"></div></div><div id="words"></div><div id="tip"></div></main>
+<dialog id="options"><h2>Як грати</h2><p>Проведи пальцем від першої літери до останньої або торкнися їх по черзі. Можна й у зворотному напрямку. Лампочка покаже початок слова.</p><b>Мова слів</b><button id="en">English</button><button id="uk">Українська</button><button id="retry">Повторити рівень</button><button id="close" style="background:#155649;color:white">Продовжити</button></dialog>
+<script>
+const $=id=>document.getElementById(id),b=$('board'),data=[
+['Різдво','SANTA TREE JOY ELF GIFT STAR','САНТА ЯЛИНКА СВЯТО ДАРУНОК ЗІРКА СНІГ'],
+['Зима','SNOW FROST SKATE ICE SLED SCARF','СНІГ МОРОЗ КОВЗАНИ ЛІД САНИ ШАРФ'],
+['У лісі','FOX BEAR DEER WOLF OWL PINE LEAF MOSS BIRD','ЛИС ВЕДМІДЬ ОЛЕНЬ ВОВК СОВА СОСНА ЛИСТ МОХ ПТАХ'],
+['Фрукти','APPLE PEAR PLUM LEMON MELON KIWI MANGO PEACH GRAPE','ЯБЛУКО ГРУША СЛИВА ЛИМОН ДИНЯ КІВІ МАНГО ПЕРСИК ВИНОГРАД'],
+['Океан','WHALE SHARK CRAB WAVE CORAL FISH SHELL DOLPHIN SEAL','КИТ АКУЛА КРАБ ХВИЛЯ КОРАЛ РИБА МУШЛЯ ДЕЛЬФІН ТЮЛЕНЬ'],
+['Космос','MOON STAR MARS EARTH VENUS ROCKET COMET ORBIT SUN','МІСЯЦЬ ЗОРЯ МАРС ЗЕМЛЯ ВЕНЕРА РАКЕТА КОМЕТА ОРБІТА СОНЦЕ'],
+['Кольори','RED BLUE GOLD GREEN PINK WHITE BLACK ORANGE PURPLE','СИНІЙ БІЛИЙ ЗОЛОТИЙ ЗЕЛЕНИЙ РОЖЕВИЙ ЧОРНИЙ СІРИЙ ЖОВТИЙ ЧЕРВОНИЙ'],
+['У школі','BOOK PEN DESK RULER CLASS PAPER BAG CHALK LESSON','КНИГА РУЧКА ПАРТА ЛІНІЙКА КЛАС ПАПІР РЮКЗАК КРЕЙДА УРОК'],
+['Транспорт','TRAIN BUS PLANE SHIP BIKE TRUCK TAXI CAR BOAT','ПОЇЗД АВТОБУС ЛІТАК КОРАБЕЛЬ РОВЕР ФУРА ТАКСІ АВТО ЧОВЕН'],
+['Свята','CANDYCANE CHRISTMAS STOCKINGS JINGLE SANTA MERRY CAROLS REINDEER PRESENTS JOY ELF TREE','КОЛЯДА РІЗДВО ПАНЧОХИ ДЗВІН САНТА РАДІСТЬ ЩЕДРІВКА ОЛЕНІ ПОДАРУНКИ МИР ЗІРКА ЯЛИНКА']
+]
+const colors=['#90e1c0','#ffcf70','#ffa9a0','#a5d5ff','#d5b7ff','#f7abcf']
+let lang='en',l,n,grid,list,paths,found,drag,anchor,locked,svg,live
+function read(k,d){try{return JSON.parse(localStorage.getItem('slovo3'+k))??d}catch{return d}}
+function save(){try{localStorage.setItem('slovo3'+lang,JSON.stringify([l,found]));localStorage.setItem('slovo3lang',JSON.stringify(lang))}catch{}}
+function build(){
+let seed=73+l*911+(lang==='uk'?42:0),rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(rand()*a.length)]
+list=data[l%10][lang==='en'?1:2].split(' ');n=l<2?8:l<5?9:10
+let dirs=[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]].slice(0,l===0?2:l<4?4:8)
+for(let t=0;t<80;t++){
+grid=Array(n*n).fill('');paths=[]
+for(let w of [...list].sort((a,b)=>b.length-a.length)){
+let opts=[]
+for(let j=0;j<n*n;j++)for(let [dx,dy] of dirs){
+let x=j%n+dx*(w.length-1),y=Math.floor(j/n)+dy*(w.length-1)
+if(x<0||x>=n||y<0||y>=n)continue
+let p=[...w].map((_,i)=>j+i*(dx+n*dy))
+if(p.every((k,i)=>!grid[k]||grid[k]===w[i]))opts.push(p)}
+if(!opts.length)break
+let p=pick(opts);paths.push(p);p.forEach((k,i)=>grid[k]=w[i])}
+if(paths.length===list.length)break
+if(t%10===9)n++}
+let alphabet=lang==='en'?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ'
+grid=grid.map(c=>c||pick(alphabet))}
+function line(a,z,c){
+let e=document.createElementNS('http://www.w3.org/2000/svg','line')
+;[a,z].forEach((k,i)=>{e.setAttribute('x'+(i+1),k%n+.5);e.setAttribute('y'+(i+1),Math.floor(k/n)+.5)})
+e.setAttribute('stroke',c);svg.append(e);return e}
+function update(){
+$('count').textContent=found.length+' / '+list.length;$('fill').style.width=100*found.length/list.length+'%'
+$('words').innerHTML=list.map(w=>{let i=found.findIndex(f=>f[0]===w);return '<span '+(i<0?'':'class="done" style="background:'+colors[i%6]+'"')+'>'+(w==='CANDYCANE'?'CANDY CANE':w)+'</span>'}).join('')
+save()}
+function draw(){
+build();locked=false;anchor=drag=live=null;$('win').hidden=true
+$('level').textContent='✦  РІВЕНЬ '+(l+1)+'  ✦';$('topic').textContent=data[l%10][0]
+b.style.gridTemplateColumns='repeat('+n+',1fr)';b.style.fontSize='min('+54/n+'vw,'+277/n+'px,'+34/n+'svh)'
+b.innerHTML=grid.map(c=>'<i>'+c+'</i>').join('')+'<svg viewBox="0 0 '+n+' '+n+'"></svg>';svg=b.lastChild
+found.forEach(([,a,z],i)=>line(a,z,colors[i%6]));update();guide()
+if(found.length===list.length)finish()}
+function guide(){ $('tip').textContent=l===0?'Веди пальцем по слову вправо або вниз':l<4?'Шукай також по діагоналі':'Шукай у всіх восьми напрямках'}
+function finish(){locked=true;$('win').hidden=false;$('win').innerHTML='⭐ Чудово!<small>Далі — '+data[(l+1)%10][0]+'</small>';setTimeout(()=>{l++;found=[];draw()},1600)}
+function pos(e){let r=b.getBoundingClientRect(),v=x=>Math.min(n-1,Math.max(0,Math.floor(x*n/r.width)));return v(e.clientX-r.left)+n*v(e.clientY-r.top)}
+function clear(){live?.remove();live=null;b.querySelector('.glow')?.classList.remove('glow')}
+function trace(z){let a=drag.a,x=z%n-a%n,y=Math.floor(z/n)-Math.floor(a/n)
+if(Math.abs(x)>2*Math.abs(y))y=0;else if(Math.abs(y)>2*Math.abs(x))x=0;else{let m=Math.min(Math.abs(x),Math.abs(y));x=Math.sign(x)*m;y=Math.sign(y)*m}
+drag.z=a+x+y*n;drag.len=Math.max(Math.abs(x),Math.abs(y));clear();live=line(a,drag.z,'#ffda78')}
+b.onpointerdown=e=>{if(locked||drag||e.button>0)return;try{b.setPointerCapture(e.pointerId)}catch{};guide();let k=pos(e);drag={id:e.pointerId,a:anchor??k};trace(k)}
+b.onpointermove=e=>{if(drag?.id===e.pointerId)trace(pos(e))}
+b.oncontextmenu=e=>e.preventDefault();b.onpointercancel=()=>{drag=anchor=null;clear()}
+b.onpointerup=e=>{
+if(drag?.id!==e.pointerId)return
+trace(pos(e));let {a,z,len}=drag;drag=null;clear()
+if(!len){anchor=anchor===a?null:a;if(anchor!==null){live=line(a,a,'#ffda78');$('tip').textContent='Торкнися останньої літери'}return}
+anchor=null
+let s=Array.from({length:len+1},(_,i)=>grid[a+i*((z-a)/len)]).join('')
+let word=list.find(w=>w===s||w===[...s].reverse().join(''))
+if(!word||found.some(f=>f[0]===word)){$('tip').textContent=word?'Це слово вже знайдено':'Спробуй ще раз';return}
+line(a,z,colors[found.length%6]);found.push([word,a,z]);update();if(found.length===list.length)finish()}
+$('hint').onclick=()=>{if(locked||drag)return;clear();anchor=null;let p=paths.find(p=>!found.some(f=>f[0]===p.map(k=>grid[k]).join('')));b.children[p[0]].classList.add('glow');$('tip').textContent='Тут починається '+p.map(k=>grid[k]).join('')}
+function start(k){lang=k;[l,found]=read(k,[0,[]]);$('options').close();draw()}
+$('menu').onclick=()=>{if(!locked){$('en').textContent=(lang==='en'?'✓ ':'')+'English';$('uk').textContent=(lang==='uk'?'✓ ':'')+'Українська';$('options').showModal()}}
+$('close').onclick=()=>$('options').close();$('retry').onclick=()=>{found=[];$('options').close();draw()}
+for(let k of ['uk','en'])$(k).onclick=()=>start(k)
+$('snow').innerHTML=Array.from({length:47},(_,i)=>'<circle cx="'+(i*137%400)+'" cy="'+(i*i*17%107)+'" r="'+(i%3*.5+.65)+'"/>').join('')
+start(read('lang','en'));$('fallback').hidden=true
+</script></html>
