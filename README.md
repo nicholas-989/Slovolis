@@ -1,4 +1,10 @@
 # Словоліс · Slovolis
+ 
+[Грати онлайн · Play now](https://nicholas-989.github.io/Slovolis/) · [Залишити відгук · Feedback](https://github.com/nicholas-989/Slovolis/issues/new)
+
+Find a word to see its translation. Tap a solved word to review it, or open Словничок to revisit your collection. Vocabulary stays in this browser.
+
+Знайдені слова автоматично потрапляють до словничка на цьому пристрої. Спробуйте обидві мови й розкажіть, яке слово було найважче знайти. Для відгуку через GitHub потрібен обліковий запис.
 
 An offline word search with Ukrainian instructions and English or Ukrainian word lists. Ten themes rotate through increasingly varied boards. Progress is saved separately for each language in browser storage when available.
 
